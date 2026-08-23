@@ -65,7 +65,17 @@
       {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ .Permalink }}</guid>
       <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
-      <content:encoded>{{ `<![CDATA[` | safeHTML }}{{ .Content | safeHTML }}{{ `]]>` | safeHTML }}</content:encoded>
+      <content:encoded>{{ `<![CDATA[` | safeHTML }}{{ .Content | safeHTML }}
+      {{ if or .Site.Params.blog.useEmailReply .Params.comments }}
+      <hr>
+      {{ end }}
+      {{ if .Site.Params.blog.useEmailReply }}
+      <p><a href='mailto:{{ .Site.Params.Author.Email }}'>{{ i18n "reply" }}</a></p>
+      {{ end }}
+      {{ with .Params.comments }}
+      <p><a href='{{ . }}'>{{ i18n "comment" }}</a></p>
+      {{ end }}
+      {{ `]]>` | safeHTML }}</content:encoded>
     </item>
     {{- end }}
   </channel>
