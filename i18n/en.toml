@@ -5,10 +5,10 @@
   other = "No posts yet"
 
 [reply]
-  other = "Reply"
+  other = "Reply by email"
 
 [comment]
-  other = "Comment"
+  other = "View comments"
 
 [skip-link]
   other = "Skip to main content"

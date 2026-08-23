@@ -30,16 +30,16 @@
     <a class="blog-tags" href="{{ .RelPermalink }}">#{{ lower .LinkTitle }}</a>
   {{ end }}
 </p>
-{{ $replyURL := "" }}
+{{ $useEmailReply := false }}
 {{ if eq .Type "blog" }}
-  {{ $replyURL = .Site.Params.blog.contactPage }}
+  {{ $useEmailReply = .Site.Params.blog.useEmailReply }}
 {{ end }}
 {{ $commentURL := .Params.comments }}
 
-{{ if or $replyURL $commentURL }}
+{{ if or $useEmailReply $commentURL }}
 <div class="post-actions">
-  {{ with $replyURL }}
-    <a class="post-action" href='{{ . }}'>{{ i18n "reply" }}</a>
+  {{ if $useEmailReply }}
+    <a class="post-action" href='mailto:{{ .Site.Params.Author.Email }}'>{{ i18n "reply" }}</a>
   {{ end }}
   {{ with $commentURL }}
     <a class="post-action" href='{{ . }}'>{{ i18n "comment" }}</a>

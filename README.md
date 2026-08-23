@@ -170,9 +170,7 @@ ignoreErrors = ["error-disable-taxonomy"]
     hideTags = false
 
   [params.blog]
-    # The path to your contact page for visitors to be taken to when clicking the
-    # reply link at the end of a post. Comment to disable this functionality.
-    # contactPage = "/contact"
+    useEmailReply = true  # show an email reply link at the bottom of each post
     useBubbleWidget = false  # add a widget for bubbles.town to the bottom of each post
   
   [params.list]
