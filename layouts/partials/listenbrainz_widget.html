@@ -1,0 +1,72 @@
+{{ with .Site.Params.listenbrainz.username }}
+<div id="trackwidget">
+    <p>
+        <a href="https://listenbrainz.org/user/{{ . }}">
+            <span id="trackstatus">Last listened to:</span><br>
+        </a>
+        <span id="trackinfo" hidden><span id="tracktitle"></span> by <span id="artist"></span></span>
+        <span id="trackloading">Loading...</span>
+    </p>
+</div>
+
+<script>
+function setTrackInfo(track, isNow) {
+    const trackStatus = document.getElementById('trackstatus')
+    const trackInfo = document.getElementById('trackinfo')
+    const trackLoading = document.getElementById('trackloading')
+    const trackTitle = document.getElementById('tracktitle')
+    const trackArtist = document.getElementById('artist')
+
+    if (isNow) {
+        trackStatus.innerText = "Currently listening to:"
+    }
+
+    trackTitle.innerText = track.track_metadata.track_name
+    trackArtist.innerText = track.track_metadata.artist_name
+
+    trackInfo.removeAttribute('hidden')
+    trackLoading.setAttribute('hidden', '')
+}
+
+async function getLastTrack2(username) {
+    const nowRequestURL = `https://api.listenbrainz.org/1/user/${username}/playing-now`
+    const recentRequestURL = `https://api.listenbrainz.org/1/user/${username}/listens?count=1`
+    let track = null
+
+    try {
+        const res = await fetch(nowRequestURL)
+        const data = await res.json()
+        track = data.payload.listens[0] || null
+        console.log(track)
+    } catch(error) {
+        console.log(error)
+    }
+
+    if (track) {
+        setTrackInfo(track, true)
+    }
+    else {
+        try {
+            const res = await fetch(recentRequestURL)
+            const data = await res.json()
+            track = data.payload.listens[0] || null
+        } catch(error) {
+            console.log(error)
+        }
+    }
+
+    if (track) {
+        setTrackInfo(track, false)
+    }
+    else {
+        const trackInfo = document.getElementById('trackinfo')
+        trackInfo.innerText = '¯\\_(ツ)_/¯'
+        trackInfo.removeAttribute('hidden')
+        document.getElementById('trackloading').setAttribute('hidden', '')
+    }
+}
+
+getLastTrack2({{ . }})
+</script>
+
+{{ end }}

@@ -289,3 +289,15 @@ a.post-action {
     color: #fff;
     padding: 0.5em;
 }
+
+/* listenbrainz widget */
+#trackwidget {
+  background: var(--color-secondary);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+#trackwidget p {
+  margin: 0;
+}
