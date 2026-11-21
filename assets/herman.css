@@ -301,3 +301,7 @@ a.post-action {
 #trackwidget p {
   margin: 0;
 }
+
+#trackwidget #tracktitle {
+  font-style: italic;
+}
