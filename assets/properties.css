@@ -13,6 +13,7 @@
   --color-accent-2: #8b6fcb;
 
   --font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+  --header-font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
