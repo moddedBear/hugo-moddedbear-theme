@@ -11,6 +11,8 @@
   {{- partial "seo_tags.html" . -}}
   <meta name="referrer" content="no-referrer-when-downgrade" />
 
+  <link rel="canonical" href="{{ .Site.Params.canonicalBase | default .Site.BaseURL }}{{ .RelPermalink | strings.TrimPrefix "/" }}">
+
   {{ $properties := resources.Get "properties.css" | minify }}
   {{ $theme := print (default "original" .Site.Params.themeStyle) ".css" | resources.Get | minify }}
   {{ $style := slice $properties $theme | resources.Concat "style.min.css" }}

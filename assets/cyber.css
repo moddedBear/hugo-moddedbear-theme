@@ -389,3 +389,9 @@ a.post-action:hover {
 #trackwidget a {
   text-decoration: none;
 }
+
+/* bubbles widget */
+.bubbles-vote a.bubbles-vote-btn {
+  --bt-fg: var(--color-primary);        /* label color */
+  --bt-accent: var(--color-accent-1); /* count + triangle color */
+}
