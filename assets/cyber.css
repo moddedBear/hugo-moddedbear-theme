@@ -9,7 +9,7 @@
 
 @keyframes breathe {
   from {
-    opacity: 0.15
+    opacity: 0.1
   }
   to {
     opacity: 0.3;
@@ -140,13 +140,13 @@ h4 {
 }
 
 h1 {
-  font-size: calc(var(--size) * 4.2);
+  font-size: calc(var(--size) * 3.5);
 }
 h2 {
-  font-size: calc(var(--size) * 3.4);
+  font-size: calc(var(--size) * 2.8);
 }
 h3 {
-  font-size: calc(var(--size) * 2.6);
+  font-size: calc(var(--size) * 2.2);
 }
 h4 {
   font-size: calc(var(--size) * 1.8);
@@ -186,7 +186,7 @@ blockquote {
   text-decoration: none;
 }
 .title h1 {
-  font-size: calc(var(--size) * 3.4);
+  font-size: calc(var(--size) * 3.0);
   margin-top: calc(var(--spacing) / 2);
 }
 
