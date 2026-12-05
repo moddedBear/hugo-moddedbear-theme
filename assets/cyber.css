@@ -389,6 +389,7 @@ a.post-action:hover {
 }
 #trackwidget a {
   text-decoration: none;
+  color: var(--color-secondary);
 }
 
 /* bubbles widget */
