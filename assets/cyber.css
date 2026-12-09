@@ -289,10 +289,14 @@ figcaption > p {
 .avatar-container {
   align-self: center;
   margin: 0 20px;
+  background: color-mix(in srgb, var(--color-secondary), white 50%);
+  isolation: isolate;
 }
 
 .avatar-image {
   max-width: 200px;
+  mix-blend-mode: multiply;
+  image-rendering: pixelated;
 }
 
 @media (max-width: 600px) {
