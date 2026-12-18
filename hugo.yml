@@ -1,0 +1,6 @@
+outputFormats:
+  HumanJSON:
+    mediaType: application/json
+    baseName: human
+    isPlainText: true
+    notAlternative: true
